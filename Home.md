@@ -114,10 +114,7 @@ Update the `config/default.json` file:
   }
 }
 ```
-
 Note: The twitter callback_url can either be specified in this file, or in the twitter API token setup page. It should be http://YOUR_HOSTNAME_OR_IP:3000/auth/twitter/callback
-
-Note2: I don't think the "google" oauth tokens are needed. I'm not sure the FB ones are either.
 
 * Edit views/add.jade and change the 6th line, removing the &key=AIzaSyB6e6ARbWZOETgBrJ54j3R0z7p93UzhYMQ param and replacing it with &key=YOUR_GOOGLE_MAPS_API_KEY
 * Run ./bin/www
