@@ -72,6 +72,7 @@ mysql -u root -p upcoming -e "SET GLOBAL sql_mode='STRICT_TRANS_TABLES,NO_ZERO_I
 
 ### API Tokens
 * Twitter: https://apps.twitter.com/app/new
+  * Make sure you fill out an OAuth Callback (can be overridden in the local config). Something like `http://127.0.0.1:3000/auth/twitter/callback` is fine.
 * Facebook: https://developers.facebook.com/quickstarts/?platform=web
 * Foursquare: https://foursquare.com/developers/register
 * Google Maps: https://console.developers.google.com/flows/enableapi?apiid=maps_backend,geocoding_backend,directions_backend,distance_matrix_backend,elevation_backend&keyType=CLIENT_SIDE&reusekey=true
@@ -81,25 +82,25 @@ Update the `config/default.json` file:
 
 ```
 {
-  "session_secret": "123",
+  "session_secret": "[SHA1DIGEST-OR-SIMILAR]",
   "redis_password": "",
 
   "database": {
     "host": "localhost",
     "database": "upcoming",
     "user": "root",
-    "pass": "[mysql root password from before]"
+    "pass": "[YOUR-MYSQL-PASSWORD]"
   },
 
   "twitter": {
     "consumer_key": "[REQUIRED]",
     "consumer_secret": "[REQUIRED]",
-    "callback_url": ""
+    "callback_url": "[OPTIONAL-OVERRIDE]"
   },
 
   "facebook": {
-    "app_id": "[REQUIRED]",
-    "app_secret": "[REQUIRED]"
+    "app_id": "[FUTURE-REQUIRED]",
+    "app_secret": "[FUTURE-REQUIRED]"
   },
 
   "foursquare": {
@@ -108,8 +109,8 @@ Update the `config/default.json` file:
   },
 
   "google": {
-    "oauth_key": "",
-    "oauth_secret": ""
+    "oauth_key": "[FUTURE-REQUIRED]",
+    "oauth_secret": "[FUTURE-REQUIRED]"
   }
 }
 ```
