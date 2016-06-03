@@ -1,6 +1,24 @@
 # Installation
+First fulfill your platform specific requirements and then do the General Setup.
 
-## Mac OS X w/ MacPorts
+Summary:
+* nodejs (version?)
+* npm (version?)
+* MySQL 5.7?
+
+## Ubuntu 16.04 Requirements
+```
+sudo apt-get update && apt-get upgrade
+sudo apt-get dist-upgrade
+sudo apt-get autoremove
+
+sudo apt-get install git mysql-server nodejs npm redis-server unicode
+# make sure you setup a MySQL root password, empty passwords won't allow access anymore
+
+sudo ln -s /usr/bin/nodejs /usr/bin/node
+```
+
+## Mac OS X w/ MacPorts Requirements
 ```
 sudo port install git npm nodejs 
 
@@ -11,9 +29,83 @@ sudo port load redis
 sudo port install mysql57 mysql57-server
 sudo port select mysql mysql57
 sudo port load mysql57-server
-
-git clone git@github.com:upcoming/upcoming-www.git
-cd upcoming-www
-
-WIP
 ```
+
+## Setup (All Platforms)
+
+
+### Repo
+
+For read-only access:
+```
+git https://github.com/upcoming/upcoming-www
+```
+
+You probably want to fork the repo https://github.com/upcoming/upcoming-www and submit pull requests if you plan on making changes.
+
+### Node dependencies
+```
+cd upcoming-www
+npm install
+node node_modules/unicode/install.js
+```
+
+### DB Setup
+```
+cd upcoming-www
+mysqladmin -u root -p create upcoming
+mysql -u root -p upcoming < db/schema.sql
+mysql -u root -p upcoming -e "SET GLOBAL sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION';"
+```
+
+### API Tokens
+* Twitter: https://apps.twitter.com/app/new
+* Facebook: https://developers.facebook.com/quickstarts/?platform=web
+* Foursquare: https://foursquare.com/developers/register
+* Google Maps: https://console.developers.google.com/flows/enableapi?apiid=maps_backend,geocoding_backend,directions_backend,distance_matrix_backend,elevation_backend&keyType=CLIENT_SIDE&reusekey=true
+
+### Configuration
+Update the `config/default.json` file:
+
+```
+{
+  "session_secret": "123",
+  "redis_password": "",
+
+  "database": {
+    "host": "localhost",
+    "database": "upcoming",
+    "user": "root",
+    "pass": "[mysql root password from before]"
+  },
+
+  "twitter": {
+    "consumer_key": "[REQUIRED]",
+    "consumer_secret": "[REQUIRED]",
+    "callback_url": ""
+  },
+
+  "facebook": {
+    "app_id": "[REQUIRED]",
+    "app_secret": "[REQUIRED]"
+  },
+
+  "foursquare": {
+    "client_id": "[REQUIRED]",
+    "client_secret": "[REQUIRED]"
+  },
+
+  "google": {
+    "oauth_key": "",
+    "oauth_secret": ""
+  }
+}
+```
+
+Note: The twitter callback_url can either be specified in this file, or in the twitter API token setup page. It should be http://YOUR_HOSTNAME_OR_IP:3000/auth/twitter/callback
+
+Note2: I don't think the "google" oauth tokens are needed. I'm not sure the FB ones are either.
+
+* Edit views/add.jade and change the 6th line, removing the &key=AIzaSyB6e6ARbWZOETgBrJ54j3R0z7p93UzhYMQ param and replacing it with &key=YOUR_GOOGLE_MAPS_API_KEY
+* Run ./bin/www
+* Open a browser and point it at http://YOUR_HOSTNAME_OR_IP:3000 and rejoice!
