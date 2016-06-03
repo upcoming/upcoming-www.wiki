@@ -1,5 +1,9 @@
 TODO:
-* action
+* action=attend,watch,remove
+* AJAX module for Watchlist Button (separate jade template?)
+  * Status
+  * Update Status
+
 
 Controller:
 `controllers/watchlists.js
