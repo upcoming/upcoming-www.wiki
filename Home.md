@@ -117,5 +117,22 @@ Update the `config/default.json` file:
 Note: The twitter callback_url can either be specified in this file, or in the twitter API token setup page. It should be http://YOUR_HOSTNAME_OR_IP:3000/auth/twitter/callback
 
 * Edit views/add.jade and change the 6th line, removing the &key=AIzaSyB6e6ARbWZOETgBrJ54j3R0z7p93UzhYMQ param and replacing it with &key=YOUR_GOOGLE_MAPS_API_KEY
-* Run ./bin/www
-* Open a browser and point it at http://YOUR_HOSTNAME_OR_IP:3000 and rejoice!
+
+
+## Running
+You should be able to run `bin/www` in the `upcoming_www` folder. If successful, you should be able to go to 
+http://YOUR_HOSTNAME_OR_IP:3000 and view the site.
+
+There are (too) many ways to make your life easier while developing (auto-reloading/watching for changes).
+
+Here's one simple way.
+
+Install [supervisor](https://www.npmjs.com/package/supervisor)
+```
+sudo npm install supervisor -g
+```
+
+Run in `upcoming_www`
+```
+supervisor bin/www
+```
