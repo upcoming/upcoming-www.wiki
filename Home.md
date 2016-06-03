@@ -18,6 +18,18 @@ sudo apt-get install git mysql-server nodejs npm redis-server unicode
 sudo ln -s /usr/bin/nodejs /usr/bin/node
 ```
 
+## Arch Linux Requirements
+```
+pacaur -S git mariadb nodejs npm redis
+
+sudo mysql_install_db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
+sudo systemctl enable mysqld.service
+sudo systemctl start mysqld.service
+
+sudo systemctl enable redis.service
+sudo systemctl start redis.service
+```
+
 ## Mac OS X w/ MacPorts Requirements
 ```
 sudo port install git npm nodejs 
