@@ -50,7 +50,7 @@ sudo port load mysql57-server
 
 For read-only access:
 ```
-git https://github.com/upcoming/upcoming-www
+git clone https://github.com/upcoming/upcoming-www
 ```
 
 You probably want to fork the repo https://github.com/upcoming/upcoming-www and submit pull requests if you plan on making changes.
