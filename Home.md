@@ -4,7 +4,7 @@ First fulfill your platform specific requirements and then do the General Setup.
 Summary:
 * nodejs (version?)
 * npm (version?)
-* MySQL 5.7?
+* MySQL 5.6.5+ or MariaDB 10.0.1+ ([CURRENT_TIMESTAMP on DATETIME)](https://github.com/upcoming/upcoming-www/commit/4cae92ef77ac2cf841beffaa7bbe8fefd20b276c) support); MySQL 5.7, MariaDB 10.1 preferred
 
 ## Ubuntu 16.04 Requirements
 ```
