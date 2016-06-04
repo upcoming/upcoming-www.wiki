@@ -2,7 +2,7 @@
 `controllers/watchlists.js`
 * POST to /watchlist
   * event_id
-  * action = [attend, remove]
+  * status = [`attend`, `watch`] are enum'd in DB, `remove` is used by controller to remove instead of add
   * (user_id from session)
 * XHR+NOJS compatible 
 
