@@ -1,18 +1,14 @@
-TODO:
-* action=attend,watch,remove
-* AJAX module for Watchlist Button (separate jade template?)
-  * Status
-  * Update Status
+## Controller
+`controllers/watchlists.js`
+* POST to /watchlist
+  * event_id
+  * action = [attend, remove]
+  * (user_id from session)
+* XHR+NOJS compatible 
 
+## Model
+`models/watchlist.js`
 
-Controller:
-`controllers/watchlists.js
-POST to /watchlist/
-* event_id
-
-Models
-
-
-
-Render:
-* toggle in `views/event.jade`
+## View
+Loaded in `views/event.jade`
+AJAX code in `public/js/watchlists.js`
